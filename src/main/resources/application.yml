@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: mq-mover
+brokers:
+  source:
+    type: active
+    url: tcp://localhost:61616
+    username:
+    password:
+  target:
+    type: artemis
+    url: tcp://localhost:61616
+    username:
+    password:
+
+queues:
+  - source: INT.SOURCE.REQ
+    target: INT.TARGET.REQ
+
+options:
+  receive-timeout-ms: 2000
+  commit-batch-size: 1000
+  clone-message-for-target-broker: false
